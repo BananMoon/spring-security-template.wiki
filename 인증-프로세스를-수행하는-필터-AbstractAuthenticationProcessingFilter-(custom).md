@@ -10,6 +10,9 @@
 UsesrnamePasswordAuthenticationFilter를 디버깅해보니 `org.apache.coyote.Request.coyoteRequest`의 메서드를 이용해 파라미터를 추출합니다.
 ```
 
-그런데, 폼 로그인 기반도 아니고 새로운 인증 방식으로 구현하려 한다면 (username, password 외에 credential이 추가되어야 한다거나 요청 데이터를 추출하는 방식이 다르거나 등..) `AbstractAuthenticationProcessingFilter`를 상속하여 모든 동작을 커스터마이징하는 것이 낫습니다.
+그런데, 폼 로그인 기반도 아니고 새로운 인증 방식으로 구현하려 한다면 `AbstractAuthenticationProcessingFilter`를 상속하여 모든 동작을 커스터마이징하는 것이 낫습니다.
 
+
+
+> 조금 더 범용적인 `OncePerRequestFilter.java` 를 상속할 수도 있습니다. 
 
